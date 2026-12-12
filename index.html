@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script>document.documentElement.classList.add("sc-ready");</script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAZ | The Imperial Heavyweight Hoodie</title>
+  <meta name="description" content="YAZ - The Imperial Heavyweight Hoodie. 500GSM luxury cotton with royal crest embroidery.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       YAZ DESIGN SYSTEM TOKENS (scroll-craft)
+       ========================================== */
+    :root {
+      --sc-canvas: #0A0A0C;
+      --sc-surface: #141418;
+      --sc-ink: #F2EFE9;
+      --sc-ink-soft: #C5C3BC; /* Improved contrast: #A3A19B -> #C5C3BC */
+      --sc-accent: #CFA353;        /* Imperial Gold */
+      --sc-accent-glow: rgba(207,163,83,0.3);
+      --sc-onyx: #0A0A0C;
+      --sc-navy: #101B2B;
+      --sc-burgundy: #2B0D12;
+      --sc-charcoal: #1C2024;
+      --sc-cream: #E8E1D5;
+      --sc-font-display: 'Cinzel', serif;
+      --sc-font-text: 'Inter', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--sc-canvas);
+      color: var(--sc-ink);
+      font-family: var(--sc-font-text);
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- Navigation Header --- */
+    .yaz-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: linear-gradient(180deg, rgba(10,10,12,0.85) 0%, transparent 100%);
+      backdrop-filter: blur(8px);
+    }
+
+    .yaz-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--sc-ink);
+    }
+
+    .yaz-brand img {
+      height: 38px;
+      width: auto;
+      filter: drop-shadow(0 0 10px rgba(207,163,83,0.2));
+    }
+
+    .yaz-brand-name {
+      font-family: var(--sc-font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--sc-ink);
+    }
+
+    .yaz-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .yaz-nav-link {
+      color: var(--sc-ink-soft);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .yaz-nav-link:hover {
+      color: var(--sc-accent);
+    }
+
+    .yaz-btn {
+      background: var(--sc-accent);
+      color: #0A0A0C;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 2px;
+      font-family: var(--sc-font-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(207,163,83,0.25);
+    }
+
+    .yaz-btn:hover {
+      background: #E5B865;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(207,163,83,0.4);
+    }
+
+    /* ==========================================
+       ACT 1: THE CROWN (HERO - PARALLAX)
+       ========================================== */
+    .act-hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Background Layer 1: Atmospheric Canvas */
+    .hero-bg-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 40%, rgba(207,163,83,0.12) 0%, rgba(10,10,12,0.95) 70%);
+      z-index: 1;
+      will-change: transform;
+    }
+
+    /* Background Layer 2: Big Serif Typography Behind Hoodie */
+    .hero-type-bg {
+      position: absolute;
+      z-index: 2;
+      font-family: var(--sc-font-display);
+      font-size: 26vw;
+      font-weight: 900;
+      color: rgba(242,239,233,0.03);
+      letter-spacing: 12px;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Midground Layer 3: Main Cream/Gold Hoodie */
+    .hero-subject-wrapper {
+      position: relative;
+      z-index: 3;
+      max-width: 620px;
+      width: 85%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      will-change: transform;
+    }
+
+    .hero-subject-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 25px 50px rgba(0,0,0,0.8)) drop-shadow(0 0 40px rgba(207,163,83,0.15));
+      transition: transform 0.1s ease-out;
+    }
+
+    /* Foreground Layer 4: Floating Title & Copy Overlay */
+    .hero-fg-content {
+      position: absolute;
+      z-index: 4;
+      text-align: center;
+      bottom: 10%;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--sc-accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--sc-font-display);
+      font-size: 3.5rem; /* ~56px */
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+      color: #CFA353; /* Fallback for browsers that don't support background-clip: text */
+      background: linear-gradient(180deg, #FFFFFF 0%, #CFA353 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem; /* ~16px */
+      color: var(--sc-ink-soft);
+      letter-spacing: 3px;
+      font-weight: 300;
+    }
+
+    /* ==========================================
+       ACT 2: THE STANDARD (PIN & KINETIC TEXT)
+       ========================================== */
+    .act-standard {
+      position: relative;
+      min-height: 200vh;
+      background: var(--sc-surface);
+    }
+
+    .sticky-viewport {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10%;
+      overflow: hidden;
+    }
+
+    .standard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    .standard-visual {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(207,163,83,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .standard-visual img {
+      width: 100%;
+      display: block;
+      transform: scale(1.05);
+      transition: transform 0.5s ease-out;
+    }
+
+    .standard-text-block {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sc-accent);
+      font-weight: 600;
+    }
+
+    .section-heading {
+      font-family: var(--sc-font-display);
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--sc-ink);
+    }
+
+    .section-body {
+      font-size: 16px;
+      color: var(--sc-ink-soft);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .spec-pills {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .spec-pill {
+      padding: 8px 16px;
+      background: rgba(207,163,83,0.08);
+      border: 1px solid rgba(207,163,83,0.3);
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--sc-accent);
+      border-radius: 2px;
+    }
+
+    /* ==========================================
+       ACT 3: THE PALETTE (FABRIC SWITCHER - SIGNATURE MOVE)
+       ========================================== */
+    .act-palette {
+      position: relative;
+      padding: 140px 10%;
+      background: var(--sc-canvas);
+      text-align: center;
+    }
+
+    .palette-header {
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .palette-swatches {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .swatch-btn {
+      width: 4rem; /* 64px */
+      height: 4rem;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .swatch-btn:focus-visible {
+      outline: 2px solid var(--sc-accent);
+      outline-offset: 4px;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--sc-accent);
+      transform: scale(1.15);
+      box-shadow: 0 0 25px var(--sc-accent-glow);
+    }
+
+    .swatch-onyx { background: #0A0A0C; }
+    .swatch-cream { background: #E8E1D5; border-color: rgba(0,0,0,0.2); }
+    .swatch-navy { background: #101B2B; }
+    .swatch-burgundy { background: #2B0D12; }
+    .swatch-charcoal { background: #1C2024; }
+
+    .palette-stage {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(207,163,83,0.2);
+      background: var(--sc-surface);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+    }
+
+    .palette-display-img {
+      width: 100%;
+      max-height: 650px;
+      object-fit: contain;
+      padding: 40px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .palette-meta {
+      padding: 24px;
+      background: rgba(10,10,12,0.9);
+      border-top: 1px solid rgba(207,163,83,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-color-name {
+      font-family: var(--sc-font-display);
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--sc-accent);
+    }
+
+    /* ==========================================
+       ACT 4: CRAFT & STITCH (MACRO SCRUB)
+       ========================================== */
+    .act-craft {
+      position: relative;
+      padding: 160px 10%;
+      background: radial-gradient(circle at 50% 50%, #151820 0%, #0A0A0C 80%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .craft-macro-frame {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(207,163,83,0.3);
+      box-shadow: 0 0 50px rgba(207,163,83,0.1);
+    }
+
+    .craft-macro-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ==========================================
+       ACT 5: THE LINEUP (HORIZONTAL GALLERY)
+       ========================================== */
+    .act-lineup {
+      padding: 140px 0;
+      background: var(--sc-surface);
+      overflow: hidden;
+    }
+
+    .lineup-title-wrap {
+      padding: 0 10% 60px;
+      text-align: center;
+    }
+
+    .lineup-track {
+      display: flex;
+      gap: 40px;
+      padding: 0 10%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .lineup-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lineup-card {
+      flex: 0 0 380px;
+      scroll-snap-align: center;
+      background: var(--sc-canvas);
+      border-radius: 4px;
+      border: 1px solid rgba(207,163,83,0.15);
+      padding: 24px;
+      transition: all 0.3s;
+    }
+
+    .lineup-card:hover {
+      border-color: var(--sc-accent);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .lineup-card img {
+      width: 100%;
+      height: 380px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: var(--sc-font-display);
+      font-size: 18px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .card-price {
+      color: var(--sc-accent);
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    /* ==========================================
+       ACT 6: COMMITMENT (PEAK & RESOLUTION)
+       ========================================== */
+    .act-close {
+      position: relative;
+      padding: 180px 10% 120px;
+      background: radial-gradient(circle at 50% 30%, rgba(207,163,83,0.15) 0%, #0A0A0C 70%);
+      text-align: center;
+    }
+
+    .close-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .close-logo {
+      height: 80px;
+      margin-bottom: 32px;
+      filter: drop-shadow(0 0 20px rgba(207,163,83,0.4));
+    }
+
+    .close-heading {
+      font-family: var(--sc-font-display);
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CFA353 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .close-sub {
+      font-size: 18px;
+      color: var(--sc-ink-soft);
+      margin-bottom: 48px;
+      letter-spacing: 2px;
+      font-weight: 300;
+    }
+
+    .close-actions {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    /* --- Footer --- */
+    footer {
+      padding: 40px 10%;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--sc-ink-soft);
+      letter-spacing: 1px;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 900px) {
+      .standard-grid, .act-craft {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-title {
+        font-size: 38px;
+      }
+
+      .lineup-card {
+        flex: 0 0 280px;
+      }
+
+      .yaz-nav {
+        padding: 16px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="yaz-nav">
+    <a href="#" class="yaz-brand">
+      <img src="REFERENCES/LOGO.png" alt="YAZ Logo">
+      <span class="yaz-brand-name">YAZ</span>
+    </a>
+    <div class="yaz-nav-actions">
+      <a href="#act-palette" class="yaz-nav-link">Palette</a>
+      <a href="#act-lineup" class="yaz-nav-link">Collection</a>
+      <a href="#act-close" class="yaz-btn">Acquire</a>
+    </div>
+  </nav>
+
+  <!-- ACT 1: THE CROWN (HERO PARALLAX) -->
+  <section class="act-hero" id="act-hero" data-sc-act="hero" data-sc-min-height="130vh">
+    <div class="hero-bg-layer" id="hero-bg"></div>
+    <div class="hero-type-bg" id="hero-type">IMPERIAL</div>
+
+    <div class="hero-subject-wrapper" id="hero-subject">
+      <!-- Imperial Cream Hoodie as primary centerpiece -->
+      <img src="REFERENCES/Imperial Cream.webp" alt="YAZ Imperial Cream Hoodie" class="hero-subject-img">
+    </div>
+
+    <div class="hero-fg-content" id="hero-fg">
+      <div class="hero-eyebrow">500GSM Luxury Heavyweight</div>
+      <h1 class="hero-title">THE IMPERIAL HOODIE</h1>
+      <p class="hero-subtitle">Crown Crest Embroidery · Royal Colorway Edition</p>
+    </div>
+  </section>
+
+  <!-- ACT 2: THE STANDARD (PIN & KINETIC) -->
+  <section class="act-standard" id="act-standard" data-sc-act="standard" data-sc-min-height="150vh">
+    <div class="sticky-viewport">
+      <div class="standard-grid">
+        <div class="standard-visual">
+          <img src="REFERENCES/Onyx Black.webp" alt="YAZ Onyx Black Hoodie">
+        </div>
+        <div class="standard-text-block">
+          <span class="section-label">Architecture of Comfort</span>
+          <h2 class="section-heading">Engineered for Royalty</h2>
+          <p class="section-body">
+            Crafted from bespoke 500GSM double-faced loopback cotton. Each piece is constructed with reinforced flatlock stitching, drop-shoulder tailoring, and a double-layered structured hood that maintains its shape indefinitely.
+          </p>
+          <div class="spec-pills">
+            <span class="spec-pill">500 GSM</span>
+            <span class="spec-pill">Double-Loopback</span>
+            <span class="spec-pill">Hand-Embroidered</span>
+            <span class="spec-pill">Pre-Shrunk</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: THE PALETTE (FABRIC SWITCHER - SIGNATURE MOVE) -->
+  <section class="act-palette" id="act-palette" data-sc-act="palette" data-sc-min-height="120vh">
+    <div class="palette-header">
+      <span class="section-label">5 Imperial Colorways</span>
+      <h2 class="section-heading" style="margin-top: 12px;">Choose Your Tone</h2>
+    </div>
+
+    <div class="palette-swatches">
+      <button class="swatch-btn swatch-cream active" data-color="Imperial Cream" data-img="REFERENCES/Imperial Cream.webp" title="Imperial Cream"></button>
+      <button class="swatch-btn swatch-onyx" data-color="Onyx Black" data-img="REFERENCES/Onyx Black.webp" title="Onyx Black"></button>
+      <button class="swatch-btn swatch-navy" data-color="Midnight Navy" data-img="REFERENCES/Midnight Navy.webp" title="Midnight Navy"></button>
+      <button class="swatch-btn swatch-burgundy" data-color="Imperial Burgundy" data-img="REFERENCES/Imperial Burgundy.webp" title="Imperial Burgundy"></button>
+      <button class="swatch-btn swatch-charcoal" data-color="Heather Charcoal" data-img="REFERENCES/Heather Charcoal.webp" title="Heather Charcoal"></button>
+    </div>
+
+    <div class="palette-stage">
+      <img src="REFERENCES/Imperial Cream.webp" alt="YAZ Colorway Display" class="palette-display-img" id="palette-display">
+      <div class="palette-meta">
+        <span class="palette-color-name" id="palette-name">Cream / Royal Gold</span>
+        <a href="#act-close" class="yaz-btn">Select Colorway</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4: CRAFT & STITCH (MACRO) -->
+  <section class="act-craft" id="act-craft" data-sc-act="craft" data-sc-min-height="130vh">
+    <div class="craft-macro-frame">
+      <img src="REFERENCES/LOGO.png" alt="YAZ Crest Micro Detail">
+    </div>
+    <div class="standard-text-block">
+      <span class="section-label">High-Density Stitchwork</span>
+      <h2 class="section-heading">The Royal Crest</h2>
+      <p class="section-body">
+        Over 45,000 individual high-density satin stitches form the signature YAZ crest. Embroidered directly into the chest and back with gold-infused metallic thread that resists fraying, fading, and distortion through years of wear.
+      </p>
+    </div>
+  </section>
+
+  <!-- ACT 5: THE LINEUP -->
+  <section class="act-lineup" id="act-lineup" data-sc-act="lineup" data-sc-min-height="120vh">
+    <div class="lineup-title-wrap">
+      <span class="section-label">Full Drop 01</span>
+      <h2 class="section-heading" style="margin-top: 12px;">The Imperial Collection</h2>
+    </div>
+
+    <div class="lineup-track">
+      <div class="lineup-card">
+        <img src="REFERENCES/Imperial Cream.webp" alt="Imperial Cream Hoodie">
+        <h3 class="card-title">Imperial Cream</h3>
+        <p class="card-price">$280</p>
+        <button class="yaz-btn" style="width: 100%; padding: 12px; margin-top: 16px;">Quick Add</button>
+      </div>
+
+      <div class="lineup-card">
+        <img src="REFERENCES/Onyx Black.webp" alt="Onyx Black Hoodie">
+        <h3 class="card-title">Onyx Black</h3>
+        <p class="card-price">$280</p>
+        <button class="yaz-btn" style="width: 100%; padding: 12px; margin-top: 16px;">Quick Add</button>
+      </div>
+
+      <div class="lineup-card">
+        <img src="REFERENCES/Midnight Navy.webp" alt="Midnight Navy Hoodie">
+        <h3 class="card-title">Midnight Navy</h3>
+        <p class="card-price">$280</p>
+        <button class="yaz-btn" style="width: 100%; padding: 12px; margin-top: 16px;">Quick Add</button>
+      </div>
+
+      <div class="lineup-card">
+        <img src="REFERENCES/Heather Charcoal.webp" alt="Heather Charcoal Hoodie">
+        <h3 class="card-title">Heather Charcoal</h3>
+        <p class="card-price">$280</p>
+        <button class="yaz-btn" style="width: 100%; padding: 12px; margin-top: 16px;">Quick Add</button>
+      </div>
+
+      <div class="lineup-card">
+        <img src="REFERENCES/Imperial Burgundy.webp" alt="Imperial Burgundy Hoodie">
+        <h3 class="card-title">Imperial Burgundy</h3>
+        <p class="card-price">$280</p>
+        <button class="yaz-btn" style="width: 100%; padding: 12px; margin-top: 16px;">Quick Add</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 6: COMMITMENT (PEAK & RESOLUTION) -->
+  <section class="act-close" id="act-close" data-sc-act="close" data-sc-min-height="130vh">
+    <div class="close-content">
+      <img src="REFERENCES/LOGO.png" alt="YAZ Crest" class="close-logo">
+      <h2 class="close-heading">CLAIM YOUR CROWN</h2>
+      <p class="close-sub">Limited Drop 01 · 500 Pieces Worldwide · Worldwide Shipping</p>
+      <div class="close-actions">
+        <a href="#" class="yaz-btn" style="padding: 16px 48px; font-size: 14px;">Purchase Drop 01</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>© 2026 YAZ IMPERIAL AESTHETIC</span>
+    <span>500GSM HEAVYWEIGHT COLLECTION</span>
+  </footer>
+
+  <!-- Scroll-Craft Interactive & Parallax Engine Script -->
+  <script>
+    // --- Smooth Scroll-Driven Parallax Engine with rAF throttling (Apple HIG 120Hz ProMotion friendly) ---
+    const heroBg = document.getElementById('hero-bg');
+    const heroType = document.getElementById('hero-type');
+    const heroSubject = document.getElementById('hero-subject');
+    const heroFg = document.getElementById('hero-fg');
+
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.scrollY;
+
+          if (scrolled < window.innerHeight * 1.5) {
+            // Differential scroll rates for dimensional layering
+            heroBg.style.transform = `translateY(${scrolled * 0.15}px)`;
+            heroType.style.transform = `translate(-50%, -50%) translateY(${scrolled * 0.35}px)`;
+            heroSubject.style.transform = `translateY(${scrolled * 0.2}px) rotate(${scrolled * 0.02}deg)`;
+            heroFg.style.transform = `translateY(${scrolled * 0.5}px)`;
+            heroFg.style.opacity = Math.max(0, 1 - scrolled / 400);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // --- Signature Move: Interactive Colorway Switcher ---
+    const swatches = document.querySelectorAll('.swatch-btn');
+    const displayImg = document.getElementById('palette-display');
+    const colorName = document.getElementById('palette-name');
+
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        // Update active swatch state
+        swatches.forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+
+        // Smooth transition
+        displayImg.style.opacity = '0';
+        displayImg.style.transform = 'scale(0.95)';
+
+        setTimeout(() => {
+          displayImg.src = swatch.getAttribute('data-img');
+          colorName.textContent = swatch.getAttribute('data-color');
+          displayImg.style.opacity = '1';
+          displayImg.style.transform = 'scale(1)';
+        }, 200);
+      });
+    });
+  </script>
+</body>
+</html>

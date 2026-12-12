@@ -1,0 +1,19 @@
+﻿# Private credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Git and deployment
+.git/
+.vercel/
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
