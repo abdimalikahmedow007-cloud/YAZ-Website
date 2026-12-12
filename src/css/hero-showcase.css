@@ -1,7 +1,7 @@
 /* YAZ Imperial hoodie showcase — isolated feature styles */
 .act-hero.yaz-showcase{
  --showcase-glow:rgba(207,163,83,.28);--showcase-accent:#cfa353;--showcase-ink:#f2efe9;--showcase-muted:rgba(242,239,233,.66);
- position:relative;isolation:isolate;overflow:hidden;height:auto;min-height:100svh;padding:125px clamp(22px,5vw,76px) 48px;
+ position:relative;isolation:isolate;overflow:visible;height:auto;min-height:100svh;padding:125px clamp(22px,5vw,76px) 48px;
  display:grid;grid-template-columns:minmax(220px,.82fr) minmax(320px,1.4fr) minmax(220px,.8fr);gap:clamp(18px,3vw,48px);align-items:center;
  background:radial-gradient(ellipse at 52% 48%,var(--showcase-glow),transparent 46%),#100f0c;transition:background .7s ease
 }
