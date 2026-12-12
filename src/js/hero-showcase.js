@@ -2,11 +2,11 @@
 (() => {
 "use strict";
 const products=[
-{id:"hoodie-cream",name:"Imperial Cream",color:"Cream / Light Neutral",image:"REFERENCES/Imperial Cream.webp",glow:"rgba(207,163,83,.28)",backdrop:"#100f0c",price:280,compareAt:320,copy:"A heavyweight 500GSM silhouette, finished with the signature YAZ crest."},
-{id:"hoodie-onyx",name:"Onyx Black",color:"Onyx / Charcoal",image:"REFERENCES/Onyx Black.webp",glow:"rgba(111,119,132,.28)",backdrop:"#090a0d",price:280,compareAt:320,copy:"A deep, understated colourway with the weight and structure of the original."},
-{id:"hoodie-navy",name:"Midnight Navy",color:"Midnight / Navy",image:"REFERENCES/Midnight Navy.webp",glow:"rgba(45,83,137,.34)",backdrop:"#080e18",price:280,compareAt:320,copy:"A midnight-toned essential, shaped for quiet confidence."},
-{id:"hoodie-burgundy",name:"Imperial Burgundy",color:"Crimson / Wine",image:"REFERENCES/Imperial Burgundy.webp",glow:"rgba(132,35,58,.34)",backdrop:"#16090e",price:280,compareAt:320,copy:"A rich wine-red finish that brings a bold edge to the Imperial silhouette."},
-{id:"hoodie-charcoal",name:"Heather Charcoal",color:"Heather / Charcoal",image:"REFERENCES/Heather Charcoal.webp",glow:"rgba(115,119,126,.27)",backdrop:"#101114",price:280,compareAt:320,copy:"A textured charcoal colourway with a restrained, versatile finish."}
+{id:"hoodie-cream",name:"Imperial Cream",color:"Cream / Light Neutral",image:"REFERENCES/transparent/Imperial Cream.png",glow:"rgba(207,163,83,.28)",backdrop:"#100f0c",price:280,compareAt:320,copy:"A heavyweight 500GSM silhouette, finished with the signature YAZ crest."},
+{id:"hoodie-onyx",name:"Onyx Black",color:"Onyx / Charcoal",image:"REFERENCES/transparent/Onyx Black.png",glow:"rgba(111,119,132,.28)",backdrop:"#090a0d",price:280,compareAt:320,copy:"A deep, understated colourway with the weight and structure of the original."},
+{id:"hoodie-navy",name:"Midnight Navy",color:"Midnight / Navy",image:"REFERENCES/transparent/Midnight Navy.png",glow:"rgba(45,83,137,.34)",backdrop:"#080e18",price:280,compareAt:320,copy:"A midnight-toned essential, shaped for quiet confidence."},
+{id:"hoodie-burgundy",name:"Imperial Burgundy",color:"Crimson / Wine",image:"REFERENCES/transparent/Imperial Burgundy.png",glow:"rgba(132,35,58,.34)",backdrop:"#16090e",price:280,compareAt:320,copy:"A rich wine-red finish that brings a bold edge to the Imperial silhouette."},
+{id:"hoodie-charcoal",name:"Heather Charcoal",color:"Heather / Charcoal",image:"REFERENCES/transparent/Heather Charcoal.png",glow:"rgba(115,119,126,.27)",backdrop:"#101114",price:280,compareAt:320,copy:"A textured charcoal colourway with a restrained, versatile finish."}
 ];
 // Sample compare-at price is provisional. Confirm final retail pricing before launch.
 const sizes=["S","M","L","XL","XXL"];
