@@ -716,6 +716,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="src/css/hero-showcase.css">
 </head>
 <body>
 
@@ -733,47 +734,45 @@
   </nav>
 
 <!-- YAZ: THE IMPERIAL AESTHETIC PRODUCT SHOWCASE -->
-  <section class="act-hero imperial-showcase" id="act-hero" data-sc-act="hero">
-    <div class="hero-bg-layer" id="hero-bg"></div>
+  <section class="act-hero yaz-showcase" id="act-hero" data-sc-act="hero" aria-label="YAZ Imperial hoodie showcase">
+    <div class="hero-bg-layer" id="hero-bg" aria-hidden="true"></div>
     <div class="hero-type-bg" id="hero-type" aria-hidden="true">YAZ</div>
-
     <div class="showcase-editorial" id="hero-fg">
       <span class="showcase-kicker">The Imperial Aesthetic · Drop 01</span>
-      <div class="showcase-arrows" aria-label="Browse colourways">
+      <h1 class="showcase-headline">Stand out<br>Without trying.</h1>
+      <p class="showcase-copy" id="showcase-description">A heavyweight 500GSM silhouette, finished with the signature YAZ crest.</p>
+      <div class="showcase-arrows" aria-label="Browse hoodie colourways">
         <button class="showcase-arrow" id="showcase-prev" type="button" aria-label="Previous colourway">←</button>
         <button class="showcase-arrow" id="showcase-next" type="button" aria-label="Next colourway">→</button>
       </div>
-      <h1 class="showcase-headline">Quiet luxury.<br>Unmistakable presence.</h1>
-      <p class="showcase-copy">Considered silhouettes, elevated essentials and details that speak without asking for attention. Discover the YAZ Imperial collection.</p>
-      <a class="showcase-cta" href="#act-lineup">Explore the collection <span aria-hidden="true">↗</span></a>
-      <p class="showcase-social-note">Designed with intention · Made to be remembered</p>
+      <button class="showcase-cta" id="showcase-cta" type="button">Get the look <span aria-hidden="true">↗</span></button>
+      <div class="showcase-socials" id="showcase-socials" aria-label="YAZ social links"></div>
     </div>
-
-    <div class="showcase-product">
-      <div class="showcase-product-stage" id="hero-subject">
-        <img class="showcase-product-image" id="showcase-product-image" src="REFERENCES/Imperial Cream.webp" alt="YAZ Imperial Cream hoodie">
+    <div class="showcase-product" id="hero-subject">
+      <div class="showcase-product-stage">
+        <img class="showcase-product-image" id="showcase-product-image" src="REFERENCES/Imperial Cream.webp" alt="YAZ Imperial Cream heavyweight hoodie">
       </div>
-      <p class="showcase-product-caption" id="showcase-caption">The Imperial Hoodie · A study in form</p>
+      <p class="showcase-product-caption" id="showcase-caption">Confidence, wrapped in warmth.</p>
     </div>
-
-    <aside class="showcase-options" aria-label="Product colourway selection">
-      <span class="showcase-side-label">The colour edit</span>
+    <aside class="showcase-options" aria-label="Hoodie product details">
+      <span class="showcase-side-label" id="showcase-color">Cream / Light Neutral</span>
       <h2 class="showcase-current-name" id="showcase-name">Imperial Cream</h2>
-      <p class="showcase-current-detail">A considered palette. Choose the tone that defines your look.</p>
-      <div class="showcase-divider"></div>
-      <span class="showcase-side-label">Available colourways</span>
-      <div class="showcase-swatches" id="showcase-swatches">
-        <button class="showcase-swatch" type="button" data-index="0" aria-label="Imperial Cream" aria-pressed="true" style="background:#e8e1d5"></button>
-        <button class="showcase-swatch" type="button" data-index="1" aria-label="Onyx Black" aria-pressed="false" style="background:#111114"></button>
-        <button class="showcase-swatch" type="button" data-index="2" aria-label="Midnight Navy" aria-pressed="false" style="background:#17243a"></button>
-        <button class="showcase-swatch" type="button" data-index="3" aria-label="Imperial Burgundy" aria-pressed="false" style="background:#4a1724"></button>
-        <button class="showcase-swatch" type="button" data-index="4" aria-label="Heather Charcoal" aria-pressed="false" style="background:#55565a"></button>
-      </div>
-      <button class="showcase-next" id="showcase-preview" type="button" aria-label="Preview next colourway">
-        <img id="showcase-preview-image" src="REFERENCES/Onyx Black.webp" alt="">
-        <span><small>Up next · Tap to explore</small><strong id="showcase-preview-name">Onyx Black</strong></span>
+      <div class="showcase-prices"><strong id="showcase-price">KSh 18,900</strong><del id="showcase-compare">KSh 22,900</del></div>
+      <div class="showcase-size-heading"><span>Select size</span><span>Choose your fit</span></div>
+      <div class="showcase-sizes" id="showcase-sizes" role="group" aria-label="Select hoodie size"></div>
+      <span class="showcase-side-label showcase-next-label">Up next · <span id="showcase-index">01 / 05</span></span>
+      <button class="showcase-next" id="showcase-preview" type="button">
+        <img id="showcase-preview-image" src="REFERENCES/Onyx Black.webp" alt="Onyx Black hoodie preview">
+        <span><small>Next colourway</small><strong id="showcase-preview-name">Onyx Black</strong><small id="showcase-preview-price">KSh 18,900</small></span><b aria-hidden="true">→</b>
       </button>
-      <p class="showcase-index" id="showcase-index">01 / 05</p>
+      <p class="showcase-status" id="showcase-status" role="status" aria-live="polite"></p>
+    </aside>
+    <button class="showcase-bag-backdrop" id="showcase-bag-backdrop" type="button" aria-label="Close bag" aria-hidden="true"></button>
+    <aside class="showcase-bag-panel" id="showcase-bag-panel" aria-label="Shopping bag" aria-hidden="true">
+      <header><h2>Your Bag (<span id="showcase-bag-count">0</span>)</h2><button id="showcase-bag-close" type="button" aria-label="Close bag">×</button></header>
+      <div id="showcase-bag-items"><p class="showcase-bag-empty">Your bag is currently empty.</p></div>
+      <p class="showcase-bag-total"><strong>Subtotal</strong><strong id="showcase-bag-total">KSh 0</strong></p>
+      <p class="showcase-bag-note">Prototype bag preview. Checkout and payment are not connected yet.</p>
     </aside>
   </section>
 
@@ -956,54 +955,7 @@
     });
   </script>
 
-  <script>
-    // YAZ hero colourway carousel: real product images from the existing asset library.
-    (() => {
-      const items = [
-        { name: "Imperial Cream", image: "REFERENCES/Imperial Cream.webp", glow: "rgba(207,163,83,.27)", dark: "#17130e" },
-        { name: "Onyx Black", image: "REFERENCES/Onyx Black.webp", glow: "rgba(100,105,117,.24)", dark: "#090a0d" },
-        { name: "Midnight Navy", image: "REFERENCES/Midnight Navy.webp", glow: "rgba(37,69,112,.3)", dark: "#080e18" },
-        { name: "Imperial Burgundy", image: "REFERENCES/Imperial Burgundy.webp", glow: "rgba(112,28,48,.3)", dark: "#16090e" },
-        { name: "Heather Charcoal", image: "REFERENCES/Heather Charcoal.webp", glow: "rgba(105,108,114,.25)", dark: "#101114" }
-      ];
-      const image = document.getElementById("showcase-product-image");
-      const name = document.getElementById("showcase-name");
-      const previewImage = document.getElementById("showcase-preview-image");
-      const previewName = document.getElementById("showcase-preview-name");
-      const counter = document.getElementById("showcase-index");
-      const caption = document.getElementById("showcase-caption");
-      const root = document.querySelector(".imperial-showcase");
-      const swatches = [...document.querySelectorAll(".showcase-swatch")];
-      if (!image || !root) return;
-      let current = 0;
-      let transitionTimer;
-      function show(index) {
-        current = (index + items.length) % items.length;
-        const item = items[current];
-        const next = items[(current + 1) % items.length];
-        image.classList.add("is-changing");
-        clearTimeout(transitionTimer);
-        transitionTimer = setTimeout(() => {
-          image.src = item.image;
-          image.alt = "YAZ " + item.name + " hoodie";
-          name.textContent = item.name;
-          caption.textContent = item.name + " · The Imperial Hoodie";
-          previewImage.src = next.image;
-          previewName.textContent = next.name;
-          counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
-          root.style.setProperty("--hero-glow", item.glow);
-          root.style.background = "radial-gradient(ellipse at 56% 48%, " + item.glow + ", transparent 46%), " + item.dark;
-          swatches.forEach((button, i) => button.setAttribute("aria-pressed", String(i === current)));
-          image.classList.remove("is-changing");
-        }, 180);
-      }
-      document.getElementById("showcase-prev")?.addEventListener("click", () => show(current - 1));
-      document.getElementById("showcase-next")?.addEventListener("click", () => show(current + 1));
-      document.getElementById("showcase-preview")?.addEventListener("click", () => show(current + 1));
-      swatches.forEach(button => button.addEventListener("click", () => show(Number(button.dataset.index))));
-      show(0);
-    })();
-  </script>
 
+  <script src="src/js/hero-showcase.js" defer></script>
 </body>
 </html>
