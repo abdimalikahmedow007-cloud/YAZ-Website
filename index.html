@@ -568,6 +568,153 @@
         padding: 16px 24px;
       }
     }
+  
+    /* ==========================================
+       YAZ IMPERIAL PRODUCT SHOWCASE
+       ========================================== */
+    .imperial-showcase {
+      --hero-glow: rgba(150, 111, 59, .25);
+      min-height: min(850px, 100svh);
+      height: auto;
+      padding: 132px clamp(24px, 5.5vw, 88px) 64px;
+      display: grid;
+      grid-template-columns: minmax(220px, .88fr) minmax(320px, 1.35fr) minmax(190px, .72fr);
+      gap: clamp(20px, 3vw, 54px);
+      align-items: center;
+      isolation: isolate;
+      background: radial-gradient(ellipse at 56% 48%, var(--hero-glow), transparent 46%), #09090b;
+      transition: background 650ms ease;
+    }
+    .imperial-showcase .hero-bg-layer {
+      inset: 0;
+      background: radial-gradient(ellipse at 56% 48%, var(--hero-glow), transparent 48%);
+      transition: background 650ms ease;
+      pointer-events: none;
+    }
+    .imperial-showcase .hero-type-bg {
+      top: 46%;
+      font-size: clamp(6rem, 17vw, 18rem);
+      letter-spacing: .08em;
+      color: rgba(242,239,233,.035);
+    }
+    .showcase-editorial, .showcase-product, .showcase-options { position: relative; z-index: 5; }
+    .showcase-editorial { max-width: 390px; align-self: center; }
+    .showcase-kicker, .showcase-side-label {
+      color: var(--sc-accent); text-transform: uppercase; letter-spacing: .24em;
+      font-size: 10px; font-weight: 700;
+    }
+    .showcase-arrows { display: flex; gap: 9px; margin: 26px 0 22px; }
+    .showcase-arrow {
+      width: 39px; height: 39px; border-radius: 50%;
+      border: 1px solid rgba(242,239,233,.25); color: var(--sc-ink);
+      background: rgba(255,255,255,.045); cursor: pointer; font-size: 17px;
+      transition: .25s ease;
+    }
+    .showcase-arrow:hover, .showcase-arrow:focus-visible {
+      color: #09090b; background: var(--sc-accent); border-color: var(--sc-accent);
+    }
+    .showcase-headline {
+      font: 600 clamp(2.6rem, 4.4vw, 4.8rem)/1.03 var(--sc-font-display);
+      letter-spacing: -.045em; color: var(--sc-ink); margin: 0 0 20px;
+    }
+    .showcase-copy {
+      max-width: 350px; color: var(--sc-ink-soft); font-size: 13px;
+      line-height: 1.85; margin-bottom: 27px;
+    }
+    .showcase-cta {
+      display: inline-flex; align-items: center; gap: 22px;
+      padding: 14px 21px; border: 1px solid rgba(207,163,83,.55);
+      color: #101012; background: var(--sc-accent); text-decoration: none;
+      text-transform: uppercase; letter-spacing: .14em; font-size: 10px;
+      font-weight: 800; transition: transform .25s ease, background .25s ease;
+    }
+    .showcase-cta:hover { transform: translateY(-3px); background: #e2bb78; }
+    .showcase-social-note {
+      margin-top: clamp(34px, 7vh, 75px); color: rgba(242,239,233,.48);
+      font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .showcase-product {
+      min-width: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+    }
+    .showcase-product-stage {
+      width: min(100%, 590px); aspect-ratio: 1 / 1.05; position: relative;
+      display: grid; place-items: center;
+    }
+    .showcase-product-stage::before {
+      content: ""; position: absolute; width: 78%; aspect-ratio: 1;
+      border-radius: 50%; background: var(--hero-glow); filter: blur(65px);
+      transition: background 650ms ease;
+    }
+    .showcase-product-image {
+      position: relative; z-index: 1; width: 100%; height: 100%;
+      object-fit: contain; filter: drop-shadow(0 34px 42px rgba(0,0,0,.56));
+      transition: opacity .28s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+    }
+    .showcase-product-image.is-changing { opacity: 0; transform: translateY(18px) scale(.96); }
+    .showcase-product-caption {
+      margin-top: -5px; color: rgba(242,239,233,.66);
+      font: 400 11px var(--sc-font-text); letter-spacing: .18em; text-transform: uppercase;
+    }
+    .showcase-options {
+      justify-self: end; width: 100%; max-width: 245px; align-self: center;
+    }
+    .showcase-current-name {
+      font: 600 21px/1.3 var(--sc-font-display); color: var(--sc-ink);
+      margin: 12px 0 7px;
+    }
+    .showcase-current-detail { color: var(--sc-ink-soft); font-size: 11px; line-height: 1.7; }
+    .showcase-divider { height: 1px; background: rgba(242,239,233,.15); margin: 25px 0; }
+    .showcase-swatches { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 16px; }
+    .showcase-swatch {
+      width: 27px; height: 27px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2);
+      cursor: pointer; position: relative; transition: transform .2s ease, outline .2s ease;
+    }
+    .showcase-swatch[aria-pressed="true"] { outline: 1px solid var(--sc-accent); outline-offset: 4px; transform: scale(1.04); }
+    .showcase-swatch:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 5px; }
+    .showcase-next {
+      margin-top: 27px; display: flex; align-items: center; gap: 13px;
+      width: 100%; padding: 10px; border: 1px solid rgba(242,239,233,.16);
+      background: rgba(255,255,255,.035); color: var(--sc-ink); text-align: left;
+      cursor: pointer; transition: border-color .25s ease, background .25s ease;
+    }
+    .showcase-next:hover { border-color: var(--sc-accent); background: rgba(255,255,255,.07); }
+    .showcase-next img { width: 54px; height: 58px; object-fit: contain; background: rgba(255,255,255,.04); }
+    .showcase-next small { display: block; color: var(--sc-ink-soft); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 4px; }
+    .showcase-next strong { font: 600 11px var(--sc-font-display); }
+    .showcase-index { margin-top: 20px; color: rgba(242,239,233,.42); font-size: 9px; letter-spacing: .2em; }
+    @media (max-width: 980px) {
+      .imperial-showcase { grid-template-columns: minmax(190px,.85fr) minmax(260px,1.15fr); gap: 18px; padding-top: 120px; }
+      .showcase-options { grid-column: 1 / -1; justify-self: center; max-width: 520px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; align-items: center; }
+      .showcase-options > .showcase-side-label, .showcase-options > .showcase-current-name, .showcase-options > .showcase-current-detail, .showcase-options > .showcase-divider { display: none; }
+      .showcase-swatches { margin: 0; }
+      .showcase-next { margin: 0; }
+      .showcase-social-note { margin-top: 28px; }
+    }
+    @media (max-width: 640px) {
+      .imperial-showcase { min-height: auto; grid-template-columns: 1fr; gap: 12px; padding: 112px 22px 48px; }
+      .showcase-editorial { max-width: none; text-align: center; order: 2; }
+      .showcase-arrows { justify-content: center; margin: 14px 0; }
+      .showcase-headline { font-size: clamp(2.25rem, 11vw, 3.4rem); }
+      .showcase-copy { margin-left: auto; margin-right: auto; font-size: 12px; }
+      .showcase-product { order: 1; }
+      .showcase-product-stage { width: min(100%, 420px); aspect-ratio: 1 / .92; }
+      .showcase-product-caption { font-size: 9px; }
+      .showcase-options { order: 3; grid-column: auto; display: flex; flex-direction: column; max-width: 100%; gap: 13px; text-align: center; }
+      .showcase-options > .showcase-side-label, .showcase-options > .showcase-current-name, .showcase-options > .showcase-current-detail, .showcase-options > .showcase-divider { display: block; }
+      .showcase-current-name { margin: 3px 0; font-size: 18px; }
+      .showcase-divider { width: 100%; margin: 7px 0; }
+      .showcase-swatches { justify-content: center; }
+      .showcase-next { max-width: 290px; }
+      .showcase-index { margin-top: 5px; }
+      .showcase-social-note { margin-top: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .imperial-showcase *, .imperial-showcase *::before, .imperial-showcase *::after {
+        scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -585,21 +732,49 @@
     </div>
   </nav>
 
-  <!-- ACT 1: THE CROWN (HERO PARALLAX) -->
-  <section class="act-hero" id="act-hero" data-sc-act="hero" data-sc-min-height="130vh">
+<!-- YAZ: THE IMPERIAL AESTHETIC PRODUCT SHOWCASE -->
+  <section class="act-hero imperial-showcase" id="act-hero" data-sc-act="hero">
     <div class="hero-bg-layer" id="hero-bg"></div>
-    <div class="hero-type-bg" id="hero-type">IMPERIAL</div>
+    <div class="hero-type-bg" id="hero-type" aria-hidden="true">YAZ</div>
 
-    <div class="hero-subject-wrapper" id="hero-subject">
-      <!-- Imperial Cream Hoodie as primary centerpiece -->
-      <img src="REFERENCES/Imperial Cream.webp" alt="YAZ Imperial Cream Hoodie" class="hero-subject-img">
+    <div class="showcase-editorial" id="hero-fg">
+      <span class="showcase-kicker">The Imperial Aesthetic · Drop 01</span>
+      <div class="showcase-arrows" aria-label="Browse colourways">
+        <button class="showcase-arrow" id="showcase-prev" type="button" aria-label="Previous colourway">←</button>
+        <button class="showcase-arrow" id="showcase-next" type="button" aria-label="Next colourway">→</button>
+      </div>
+      <h1 class="showcase-headline">Quiet luxury.<br>Unmistakable presence.</h1>
+      <p class="showcase-copy">Considered silhouettes, elevated essentials and details that speak without asking for attention. Discover the YAZ Imperial collection.</p>
+      <a class="showcase-cta" href="#act-lineup">Explore the collection <span aria-hidden="true">↗</span></a>
+      <p class="showcase-social-note">Designed with intention · Made to be remembered</p>
     </div>
 
-    <div class="hero-fg-content" id="hero-fg">
-      <div class="hero-eyebrow">500GSM Luxury Heavyweight</div>
-      <h1 class="hero-title">THE IMPERIAL HOODIE</h1>
-      <p class="hero-subtitle">Crown Crest Embroidery · Royal Colorway Edition</p>
+    <div class="showcase-product">
+      <div class="showcase-product-stage" id="hero-subject">
+        <img class="showcase-product-image" id="showcase-product-image" src="REFERENCES/Imperial Cream.webp" alt="YAZ Imperial Cream hoodie">
+      </div>
+      <p class="showcase-product-caption" id="showcase-caption">The Imperial Hoodie · A study in form</p>
     </div>
+
+    <aside class="showcase-options" aria-label="Product colourway selection">
+      <span class="showcase-side-label">The colour edit</span>
+      <h2 class="showcase-current-name" id="showcase-name">Imperial Cream</h2>
+      <p class="showcase-current-detail">A considered palette. Choose the tone that defines your look.</p>
+      <div class="showcase-divider"></div>
+      <span class="showcase-side-label">Available colourways</span>
+      <div class="showcase-swatches" id="showcase-swatches">
+        <button class="showcase-swatch" type="button" data-index="0" aria-label="Imperial Cream" aria-pressed="true" style="background:#e8e1d5"></button>
+        <button class="showcase-swatch" type="button" data-index="1" aria-label="Onyx Black" aria-pressed="false" style="background:#111114"></button>
+        <button class="showcase-swatch" type="button" data-index="2" aria-label="Midnight Navy" aria-pressed="false" style="background:#17243a"></button>
+        <button class="showcase-swatch" type="button" data-index="3" aria-label="Imperial Burgundy" aria-pressed="false" style="background:#4a1724"></button>
+        <button class="showcase-swatch" type="button" data-index="4" aria-label="Heather Charcoal" aria-pressed="false" style="background:#55565a"></button>
+      </div>
+      <button class="showcase-next" id="showcase-preview" type="button" aria-label="Preview next colourway">
+        <img id="showcase-preview-image" src="REFERENCES/Onyx Black.webp" alt="">
+        <span><small>Up next · Tap to explore</small><strong id="showcase-preview-name">Onyx Black</strong></span>
+      </button>
+      <p class="showcase-index" id="showcase-index">01 / 05</p>
+    </aside>
   </section>
 
   <!-- ACT 2: THE STANDARD (PIN & KINETIC) -->
@@ -780,5 +955,55 @@
       });
     });
   </script>
+
+  <script>
+    // YAZ hero colourway carousel: real product images from the existing asset library.
+    (() => {
+      const items = [
+        { name: "Imperial Cream", image: "REFERENCES/Imperial Cream.webp", glow: "rgba(207,163,83,.27)", dark: "#17130e" },
+        { name: "Onyx Black", image: "REFERENCES/Onyx Black.webp", glow: "rgba(100,105,117,.24)", dark: "#090a0d" },
+        { name: "Midnight Navy", image: "REFERENCES/Midnight Navy.webp", glow: "rgba(37,69,112,.3)", dark: "#080e18" },
+        { name: "Imperial Burgundy", image: "REFERENCES/Imperial Burgundy.webp", glow: "rgba(112,28,48,.3)", dark: "#16090e" },
+        { name: "Heather Charcoal", image: "REFERENCES/Heather Charcoal.webp", glow: "rgba(105,108,114,.25)", dark: "#101114" }
+      ];
+      const image = document.getElementById("showcase-product-image");
+      const name = document.getElementById("showcase-name");
+      const previewImage = document.getElementById("showcase-preview-image");
+      const previewName = document.getElementById("showcase-preview-name");
+      const counter = document.getElementById("showcase-index");
+      const caption = document.getElementById("showcase-caption");
+      const root = document.querySelector(".imperial-showcase");
+      const swatches = [...document.querySelectorAll(".showcase-swatch")];
+      if (!image || !root) return;
+      let current = 0;
+      let transitionTimer;
+      function show(index) {
+        current = (index + items.length) % items.length;
+        const item = items[current];
+        const next = items[(current + 1) % items.length];
+        image.classList.add("is-changing");
+        clearTimeout(transitionTimer);
+        transitionTimer = setTimeout(() => {
+          image.src = item.image;
+          image.alt = "YAZ " + item.name + " hoodie";
+          name.textContent = item.name;
+          caption.textContent = item.name + " · The Imperial Hoodie";
+          previewImage.src = next.image;
+          previewName.textContent = next.name;
+          counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+          root.style.setProperty("--hero-glow", item.glow);
+          root.style.background = "radial-gradient(ellipse at 56% 48%, " + item.glow + ", transparent 46%), " + item.dark;
+          swatches.forEach((button, i) => button.setAttribute("aria-pressed", String(i === current)));
+          image.classList.remove("is-changing");
+        }, 180);
+      }
+      document.getElementById("showcase-prev")?.addEventListener("click", () => show(current - 1));
+      document.getElementById("showcase-next")?.addEventListener("click", () => show(current + 1));
+      document.getElementById("showcase-preview")?.addEventListener("click", () => show(current + 1));
+      swatches.forEach(button => button.addEventListener("click", () => show(Number(button.dataset.index))));
+      show(0);
+    })();
+  </script>
+
 </body>
 </html>
