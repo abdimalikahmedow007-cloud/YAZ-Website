@@ -1,0 +1,66 @@
+/* YAZ Imperial hoodie showcase — isolated feature styles */
+.act-hero.yaz-showcase{
+ --showcase-glow:rgba(207,163,83,.28);--showcase-accent:#cfa353;--showcase-ink:#f2efe9;--showcase-muted:rgba(242,239,233,.66);
+ position:relative;isolation:isolate;overflow:visible;height:auto;min-height:100svh;padding:125px clamp(22px,5vw,76px) 48px;
+ display:grid;grid-template-columns:minmax(220px,.82fr) minmax(320px,1.4fr) minmax(220px,.8fr);gap:clamp(18px,3vw,48px);align-items:center;
+ background:radial-gradient(ellipse at 52% 48%,var(--showcase-glow),transparent 46%),#100f0c;transition:background .7s ease
+}
+.yaz-showcase .hero-bg-layer{inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 52% 48%,var(--showcase-glow),transparent 48%);transition:background .7s ease}
+.yaz-showcase .hero-type-bg{top:48%;left:50%;z-index:-1;font-size:clamp(100px,19vw,270px);letter-spacing:.08em;color:rgba(242,239,233,.035)}
+.yaz-showcase .showcase-editorial,.yaz-showcase .showcase-product,.yaz-showcase .showcase-options{position:relative;z-index:4}
+.yaz-showcase .showcase-editorial{max-width:390px;align-self:center}
+.yaz-showcase .showcase-kicker,.yaz-showcase .showcase-side-label{color:var(--showcase-accent);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.yaz-showcase .showcase-headline{margin:22px 0 18px;color:var(--showcase-ink);font:600 clamp(40px,4.4vw,66px)/1.04 var(--sc-font-display,Georgia,serif);letter-spacing:-.045em}
+.yaz-showcase .showcase-copy{max-width:340px;color:var(--showcase-muted);font:300 13px/1.9 var(--sc-font-text,Arial,sans-serif)}
+.yaz-showcase .showcase-arrows{display:flex;gap:9px;margin:27px 0 23px}
+.yaz-showcase .showcase-arrow{width:42px;height:42px;border:1px solid rgba(242,239,233,.25);border-radius:50%;color:var(--showcase-ink);background:rgba(255,255,255,.035);font-size:18px;cursor:pointer;transition:.25s ease}
+.yaz-showcase .showcase-arrow:hover{color:#09090b;background:var(--showcase-accent);border-color:var(--showcase-accent);transform:translateY(-2px)}
+.yaz-showcase .showcase-cta{display:inline-flex;align-items:center;gap:20px;padding:15px 23px;border:1px solid var(--showcase-accent);border-radius:999px;color:#09090b;background:var(--showcase-accent);font:800 10px var(--sc-font-text,Arial,sans-serif);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:transform .25s ease,background .25s ease}
+.yaz-showcase .showcase-cta:hover{transform:translateY(-3px);background:#e2bb78}
+.yaz-showcase .showcase-socials{display:flex;gap:18px;margin-top:clamp(35px,8vh,72px)}
+.yaz-showcase .showcase-socials a{color:rgba(242,239,233,.55);font-size:9px;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+.yaz-showcase .showcase-socials a:hover{color:var(--showcase-accent)}
+.yaz-showcase .showcase-product{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.yaz-showcase .showcase-product-stage{width:min(100%,620px);height:min(68vh,660px);min-height:420px;display:grid;place-items:center;position:relative}
+.yaz-showcase .showcase-product-stage:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--showcase-glow);filter:blur(65px);transition:background .7s ease}
+.yaz-showcase .showcase-product-image{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 34px 42px rgba(0,0,0,.56));opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity .28s ease,transform .5s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform}
+.yaz-showcase .showcase-product-image.is-changing{opacity:0;transform:translate3d(0,18px,0) scale(.96)}
+.yaz-showcase .showcase-product-caption{margin-top:-2px;color:rgba(242,239,233,.58);font:400 10px var(--sc-font-text,Arial,sans-serif);letter-spacing:.18em;text-align:center;text-transform:uppercase}
+.yaz-showcase .showcase-options{justify-self:end;width:100%;max-width:270px}
+.yaz-showcase .showcase-current-name{margin:11px 0 13px;color:var(--showcase-ink);font:600 23px/1.3 var(--sc-font-display,Georgia,serif)}
+.yaz-showcase .showcase-prices{display:flex;align-items:baseline;gap:13px;margin-bottom:30px}
+.yaz-showcase .showcase-prices strong{color:var(--showcase-ink);font-size:18px;font-weight:500}
+.yaz-showcase .showcase-prices del{color:rgba(242,239,233,.42);font-size:12px}
+.yaz-showcase .showcase-size-heading{display:flex;justify-content:space-between;color:var(--showcase-muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.yaz-showcase .showcase-size-heading span:last-child{color:var(--showcase-accent);letter-spacing:.04em}
+.yaz-showcase .showcase-sizes{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 30px}
+.yaz-showcase .showcase-size{width:42px;height:42px;border:1px solid rgba(242,239,233,.23);border-radius:50%;color:var(--showcase-ink);background:transparent;font-size:10px;cursor:pointer;transition:all .2s ease}
+.yaz-showcase .showcase-size[aria-pressed=true]{border-color:var(--showcase-accent);color:#09090b;background:var(--showcase-accent);transform:scale(1.05)}
+.yaz-showcase .showcase-next-label{display:block;margin-bottom:12px;color:var(--showcase-muted)}
+.yaz-showcase .showcase-next{display:flex;align-items:center;gap:12px;width:100%;padding:9px;border:1px solid rgba(242,239,233,.16);color:var(--showcase-ink);background:rgba(255,255,255,.035);text-align:left;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.yaz-showcase .showcase-next:hover{border-color:var(--showcase-accent);background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.yaz-showcase .showcase-next img{width:72px;height:76px;object-fit:contain;background:rgba(255,255,255,.025)}
+.yaz-showcase .showcase-next small{display:block;margin-bottom:5px;color:var(--showcase-muted);font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.yaz-showcase .showcase-next strong{display:block;margin-bottom:5px;font:600 12px var(--sc-font-display,Georgia,serif)}
+.yaz-showcase .showcase-next b{margin-left:auto;color:var(--showcase-accent);font-size:18px}
+.yaz-showcase .showcase-status{min-height:18px;margin-top:12px;color:var(--showcase-accent);font-size:10px}
+.yaz-showcase .showcase-bag-backdrop{position:fixed;z-index:499;inset:0;border:0;background:rgba(0,0,0,.58);opacity:0;visibility:hidden;transition:.3s}
+.yaz-showcase .showcase-bag-backdrop.is-open{opacity:1;visibility:visible}
+.yaz-showcase .showcase-bag-panel{position:fixed;z-index:500;top:0;right:0;width:min(390px,100%);height:100dvh;padding:28px;color:#f2efe9;background:#111114;border-left:1px solid rgba(207,163,83,.3);box-shadow:-25px 0 70px rgba(0,0,0,.45);transform:translateX(105%);visibility:hidden;transition:transform .35s ease,visibility .35s ease}
+.yaz-showcase .showcase-bag-panel.is-open{transform:translateX(0);visibility:visible}
+.yaz-showcase .showcase-bag-panel header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.yaz-showcase .showcase-bag-panel h2{font:500 22px var(--sc-font-display,Georgia,serif)}
+.yaz-showcase .showcase-bag-panel header button{border:0;color:#f2efe9;background:none;font-size:28px;cursor:pointer}
+.yaz-showcase .showcase-bag-empty{padding:35px 0;color:rgba(255,255,255,.55);font-size:13px}
+.yaz-showcase .showcase-bag-item{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.yaz-showcase .showcase-bag-item img{width:70px;height:78px;object-fit:contain}
+.yaz-showcase .showcase-bag-item strong,.yaz-showcase .showcase-bag-item small{display:block}
+.yaz-showcase .showcase-bag-item strong{font-size:12px}
+.yaz-showcase .showcase-bag-item small{margin-top:5px;color:rgba(255,255,255,.55);font-size:10px}
+.yaz-showcase .showcase-bag-remove{border:0;color:var(--showcase-accent);background:none;font-size:10px;cursor:pointer}
+.yaz-showcase .showcase-bag-total{display:flex;justify-content:space-between;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+.yaz-showcase .showcase-bag-note{margin-top:17px;color:rgba(255,255,255,.42);font-size:10px;line-height:1.6}
+@media(max-width:1050px){.act-hero.yaz-showcase{grid-template-columns:minmax(190px,.85fr) minmax(270px,1.15fr) minmax(190px,.8fr);gap:16px;padding-inline:25px}.yaz-showcase .showcase-headline{font-size:clamp(38px,4.5vw,54px)}.yaz-showcase .showcase-product-stage{min-height:380px}}
+@media(max-width:760px){.act-hero.yaz-showcase{min-height:0;padding:112px 22px 42px;grid-template-columns:1fr 1fr;grid-template-areas:"copy copy" "product product" "options options";gap:0 18px}.yaz-showcase .showcase-editorial{grid-area:copy;max-width:570px}.yaz-showcase .showcase-headline{margin:15px 0 10px;font-size:clamp(40px,9vw,60px)}.yaz-showcase .showcase-copy{max-width:500px}.yaz-showcase .showcase-arrows{margin:18px 0}.yaz-showcase .showcase-socials{margin-top:23px}.yaz-showcase .showcase-product{grid-area:product}.yaz-showcase .showcase-product-stage{height:min(108vw,520px);min-height:310px}.yaz-showcase .showcase-options{grid-area:options;justify-self:stretch;max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.yaz-showcase .showcase-options>.showcase-side-label,.yaz-showcase .showcase-current-name,.yaz-showcase .showcase-prices{grid-column:1/-1}.yaz-showcase .showcase-size-heading,.yaz-showcase .showcase-sizes{grid-column:1}.yaz-showcase .showcase-next-label,.yaz-showcase .showcase-next,.yaz-showcase .showcase-status{grid-column:2}.yaz-showcase .showcase-prices{margin-bottom:20px}.yaz-showcase .showcase-sizes{margin:12px 0 20px}.yaz-showcase .showcase-next{gap:8px;padding:7px}.yaz-showcase .showcase-next img{width:58px;height:64px}}
+@media(max-width:480px){.act-hero.yaz-showcase{padding-inline:18px}.yaz-showcase .showcase-headline{font-size:clamp(37px,10vw,48px)}.yaz-showcase .showcase-product-stage{height:105vw;min-height:290px}.yaz-showcase .showcase-options{grid-template-columns:1fr}.yaz-showcase .showcase-options>*{grid-column:1!important}.yaz-showcase .showcase-next-label{margin-top:8px}.yaz-showcase .showcase-next img{width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){.yaz-showcase *,.yaz-showcase *:before,.yaz-showcase *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
