@@ -568,6 +568,284 @@
         padding: 16px 24px;
       }
     }
+
+    /* ==========================================
+       YAZ POLISH PASS — RESPONSIVE EDITORIAL LUXURY
+       Preserves the original Imperial palette and interactions.
+       ========================================== */
+    :root {
+      --sc-gutter: clamp(20px, 5.5vw, 88px);
+      --sc-gold-line: rgba(207,163,83,.24);
+      --sc-panel: #111115;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { background: var(--sc-canvas); }
+    ::selection { background: rgba(207,163,83,.32); color: #fff; }
+
+    .yaz-nav {
+      padding: 17px var(--sc-gutter);
+      background: linear-gradient(180deg, rgba(8,8,10,.96), rgba(8,8,10,.68));
+      border-bottom: 1px solid rgba(255,255,255,.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .yaz-brand { gap: 12px; }
+    .yaz-brand img { height: 34px; }
+    .yaz-brand-name { font-size: 19px; letter-spacing: .34em; }
+    .yaz-nav-actions { gap: clamp(16px, 2.5vw, 38px); }
+    .yaz-nav-link { font-size: 11px; letter-spacing: .16em; }
+    .yaz-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 46px;
+      padding: 13px 25px;
+      border: 1px solid rgba(255,220,160,.28);
+      border-radius: 1px;
+      letter-spacing: .18em;
+      box-shadow: 0 8px 28px rgba(207,163,83,.13);
+    }
+    .yaz-btn:focus-visible, .yaz-nav-link:focus-visible {
+      outline: 2px solid var(--sc-accent);
+      outline-offset: 4px;
+    }
+
+    .act-hero {
+      min-height: 760px;
+      height: min(100svh, 980px);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(207,163,83,.10), transparent 42%),
+        linear-gradient(180deg, #0a0a0c 0%, #101014 68%, #0a0a0c 100%);
+    }
+    .hero-bg-layer {
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(207,163,83,.15), transparent 44%),
+        linear-gradient(180deg, rgba(10,10,12,.1), rgba(10,10,12,.92));
+    }
+    .hero-type-bg {
+      font-size: clamp(110px, 22vw, 340px);
+      letter-spacing: .035em;
+      opacity: .8;
+    }
+    .hero-subject-wrapper {
+      width: min(58vw, 680px);
+      max-width: 680px;
+      transform: translateY(-4%);
+    }
+    .hero-subject-img {
+      max-height: 68svh;
+      filter: drop-shadow(0 34px 48px rgba(0,0,0,.72)) drop-shadow(0 0 54px rgba(207,163,83,.12));
+    }
+    .hero-fg-content {
+      bottom: clamp(42px, 8vh, 90px);
+      width: min(92%, 1000px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .hero-eyebrow { font-size: 10px; letter-spacing: .32em; }
+    .hero-title {
+      font-size: clamp(2rem, 4.6vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: .075em;
+      margin-bottom: 14px;
+    }
+    .hero-subtitle {
+      font-size: clamp(11px, 1.1vw, 14px);
+      letter-spacing: .16em;
+      line-height: 1.8;
+    }
+
+    .act-standard { background: linear-gradient(180deg, #141418, #101014); }
+    .sticky-viewport { padding-inline: var(--sc-gutter); }
+    .standard-grid {
+      max-width: 1280px;
+      gap: clamp(38px, 7vw, 112px);
+    }
+    .standard-visual, .craft-macro-frame, .palette-stage {
+      border-color: var(--sc-gold-line);
+      background: #0d0d10;
+      box-shadow: 0 28px 80px rgba(0,0,0,.42);
+    }
+    .standard-visual img { transform: none; }
+    .section-label { font-size: 10px; letter-spacing: .28em; }
+    .section-heading {
+      font-size: clamp(30px, 3.6vw, 52px);
+      letter-spacing: .015em;
+      line-height: 1.16;
+    }
+    .section-body {
+      max-width: 58ch;
+      font-size: 15px;
+      line-height: 1.9;
+      color: #c9c6bf;
+    }
+    .spec-pills { gap: 10px; }
+    .spec-pill {
+      padding: 9px 13px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      border-color: rgba(207,163,83,.22);
+      background: rgba(207,163,83,.055);
+    }
+
+    .act-palette { padding: clamp(88px, 10vw, 150px) var(--sc-gutter); }
+    .palette-header { margin-bottom: 42px; }
+    .palette-swatches { gap: 18px; margin-bottom: 42px; }
+    .swatch-btn {
+      width: 52px;
+      height: 52px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 8px 22px rgba(0,0,0,.24);
+    }
+    .swatch-btn.active { transform: scale(1.08); }
+    .palette-stage { max-width: 1040px; border-radius: 2px; }
+    .palette-display-img {
+      height: clamp(320px, 54vw, 650px);
+      padding: clamp(18px, 4vw, 48px);
+      object-fit: contain;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.045), transparent 62%);
+    }
+    .palette-meta {
+      padding: 20px clamp(18px, 3vw, 34px);
+      background: rgba(8,8,10,.94);
+    }
+    .palette-color-name { font-size: clamp(14px, 1.6vw, 19px); letter-spacing: .18em; }
+
+    .act-craft {
+      padding: clamp(90px, 11vw, 160px) var(--sc-gutter);
+      gap: clamp(36px, 7vw, 100px);
+    }
+    .craft-macro-frame img { max-height: 560px; object-fit: contain; padding: 8%; }
+    .act-lineup { padding: clamp(90px, 10vw, 145px) 0; }
+    .lineup-title-wrap { padding: 0 var(--sc-gutter) 48px; }
+    .lineup-track {
+      gap: 22px;
+      padding: 8px var(--sc-gutter) 28px;
+      scroll-padding-inline: var(--sc-gutter);
+    }
+    .lineup-card {
+      flex-basis: clamp(270px, 28vw, 350px);
+      padding: 14px;
+      border-radius: 2px;
+      border-color: rgba(207,163,83,.14);
+      background: linear-gradient(160deg, #17171b, #0c0c0f 72%);
+    }
+    .lineup-card img {
+      height: clamp(280px, 30vw, 360px);
+      padding: 14px;
+      margin-bottom: 14px;
+      object-fit: contain;
+      background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.065), rgba(255,255,255,.012) 68%);
+    }
+    .card-title { font-size: 15px; letter-spacing: .12em; }
+    .card-price { font-size: 14px; letter-spacing: .04em; }
+    .lineup-card .yaz-btn { width: 100%; margin-top: 18px; }
+    .lineup-card:hover { transform: translateY(-5px); }
+
+    .act-close {
+      padding: clamp(110px, 13vw, 180px) var(--sc-gutter) 110px;
+      border-top: 1px solid rgba(207,163,83,.1);
+    }
+    .close-logo { height: 68px; }
+    .close-heading {
+      font-size: clamp(30px, 4.5vw, 56px);
+      letter-spacing: .1em;
+      line-height: 1.15;
+    }
+    .close-sub {
+      max-width: 620px;
+      margin-inline: auto;
+      font-size: 14px;
+      line-height: 1.9;
+      letter-spacing: .1em;
+    }
+    footer {
+      padding: 28px var(--sc-gutter);
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    @media (max-width: 900px) {
+      .standard-grid, .act-craft { grid-template-columns: 1fr; }
+      .standard-grid { max-width: 680px; }
+      .sticky-viewport { padding-block: 80px; }
+      .act-craft { max-width: none; }
+      .hero-subject-wrapper { width: min(76vw, 600px); }
+      .lineup-card { flex-basis: 290px; }
+    }
+
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 78px; }
+      .yaz-nav {
+        padding: 13px 18px;
+        min-height: 70px;
+        gap: 12px;
+      }
+      .yaz-brand { gap: 8px; }
+      .yaz-brand img { height: 27px; }
+      .yaz-brand-name { font-size: 16px; letter-spacing: .25em; }
+      .yaz-nav-actions { gap: 12px; }
+      .yaz-nav-link { font-size: 9px; letter-spacing: .08em; }
+      .yaz-nav-actions .yaz-btn {
+        min-height: 38px;
+        padding: 9px 12px;
+        font-size: 9px;
+        letter-spacing: .1em;
+      }
+      .act-hero { min-height: 690px; height: 92svh; }
+      .hero-type-bg { font-size: 24vw; letter-spacing: 0; }
+      .hero-subject-wrapper { width: 94vw; transform: translateY(-8%); }
+      .hero-subject-img { max-height: 58svh; }
+      .hero-fg-content { bottom: 7%; }
+      .hero-eyebrow { font-size: 9px; letter-spacing: .2em; }
+      .hero-title { font-size: clamp(27px, 8vw, 40px); letter-spacing: .035em; }
+      .hero-subtitle { max-width: 320px; margin-inline: auto; font-size: 10px; letter-spacing: .08em; }
+      .sticky-viewport {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        padding: 84px 22px;
+        overflow: visible;
+      }
+      .standard-grid { gap: 28px; }
+      .standard-visual img { max-height: 420px; object-fit: contain; }
+      .section-heading { font-size: 32px; }
+      .section-body { font-size: 14px; }
+      .spec-pills { gap: 8px; }
+      .spec-pill { font-size: 9px; padding: 8px 10px; }
+      .act-palette { padding: 84px 18px; }
+      .palette-swatches { gap: 13px; margin-bottom: 30px; }
+      .swatch-btn { width: 42px; height: 42px; }
+      .palette-display-img { height: 360px; padding: 12px; }
+      .palette-meta { gap: 12px; padding: 15px; }
+      .palette-meta .yaz-btn { min-height: 40px; padding: 10px 12px; font-size: 9px; }
+      .palette-color-name { font-size: 12px; letter-spacing: .08em; }
+      .act-craft { padding: 84px 22px; gap: 30px; }
+      .craft-macro-frame img { max-height: 360px; }
+      .act-lineup { padding: 84px 0; }
+      .lineup-title-wrap { padding: 0 22px 32px; }
+      .lineup-track { gap: 14px; padding-inline: 18px; }
+      .lineup-card { flex-basis: min(78vw, 310px); padding: 12px; }
+      .lineup-card img { height: 300px; }
+      .act-close { padding: 100px 22px 84px; }
+      .close-logo { height: 56px; margin-bottom: 24px; }
+      .close-sub { font-size: 12px; margin-bottom: 32px; }
+      .close-actions { flex-direction: column; align-items: stretch; }
+      .close-actions .yaz-btn { width: 100%; }
+      footer { padding: 24px 22px; flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body>
